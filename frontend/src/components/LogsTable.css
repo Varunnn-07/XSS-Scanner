@@ -1,0 +1,199 @@
+/* ── LogsTable Styles ─────────────────────────────────────────────────────── */
+
+.logs-section {
+  animation: fadeIn 0.5s ease-out 0.2s both;
+}
+
+.logs-icon {
+  background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%) !important;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.clear-btn {
+  margin-left: auto;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid var(--status-danger-border);
+  border-radius: var(--radius-sm);
+  color: var(--status-danger);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.clear-btn:hover:not(:disabled) {
+  background: var(--status-danger-bg);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.15);
+}
+.clear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Table ────────────────────────────────────────────────────────────────── */
+.logs-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.logs-table thead {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.logs-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.logs-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  vertical-align: middle;
+}
+
+.log-row {
+  transition: background var(--transition-fast);
+}
+.log-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+.log-row:last-child td {
+  border-bottom: none;
+}
+
+.row-danger {
+  border-left: 3px solid var(--status-danger);
+}
+.row-safe {
+  border-left: 3px solid transparent;
+}
+
+.log-id {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.log-time {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.log-input code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.log-attack {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ── Pills ────────────────────────────────────────────────────────────────── */
+.status-pill, .risk-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pill-safe {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--status-safe);
+}
+.pill-danger {
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--status-danger);
+}
+
+.risk-critical {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--risk-critical);
+}
+.risk-high {
+  background: rgba(249, 115, 22, 0.12);
+  color: var(--risk-high);
+}
+.risk-medium {
+  background: rgba(234, 179, 8, 0.12);
+  color: var(--risk-medium);
+}
+.risk-low {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--risk-low);
+}
+.risk-none {
+  background: rgba(107, 114, 128, 0.12);
+  color: var(--risk-none);
+}
+
+/* ── Empty & Loading ──────────────────────────────────────────────────────── */
+.logs-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-muted);
+}
+.empty-icon {
+  margin-bottom: 12px;
+  opacity: 0.3;
+}
+.logs-empty p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.logs-empty span {
+  font-size: 0.85rem;
+}
+
+.logs-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.skeleton-row {
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-sm);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .logs-table th:nth-child(5),
+  .logs-table td:nth-child(5),
+  .logs-table th:nth-child(6),
+  .logs-table td:nth-child(6) {
+    display: none;
+  }
+}
